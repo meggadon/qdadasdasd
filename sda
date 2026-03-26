@@ -1,0 +1,471 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+if not player then return end
+
+local playerGui = player:WaitForChild("PlayerGui")
+local username = (player.DisplayName ~= "" and player.DisplayName) or player.Name
+
+local oldGui = playerGui:FindFirstChild("DarkPremiumDisplayOnly")
+if oldGui then
+	oldGui:Destroy()
+end
+
+local function tween(obj, info, props)
+	local t = TweenService:Create(obj, info, props)
+	t:Play()
+	return t
+end
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "DarkPremiumDisplayOnly"
+screenGui.ResetOnSpawn = false
+screenGui.IgnoreGuiInset = true
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.DisplayOrder = 999
+screenGui.Parent = playerGui
+
+local window = Instance.new("Frame")
+window.Name = "Window"
+window.Size = UDim2.new(0, 540, 0, 220)
+window.Position = UDim2.new(0.5, -270, 0.15, 0)
+window.BackgroundColor3 = Color3.fromRGB(11, 13, 23)
+window.BorderSizePixel = 0
+window.Active = true
+window.Parent = screenGui
+
+local windowCorner = Instance.new("UICorner")
+windowCorner.CornerRadius = UDim.new(0, 6)
+windowCorner.Parent = window
+
+local windowStroke = Instance.new("UIStroke")
+windowStroke.Color = Color3.fromRGB(124, 58, 237)
+windowStroke.Thickness = 1
+windowStroke.Transparency = 0.45
+windowStroke.Parent = window
+
+local topAccent = Instance.new("Frame")
+topAccent.Parent = window
+topAccent.Size = UDim2.new(1, -2, 0, 2)
+topAccent.Position = UDim2.new(0, 1, 0, 0)
+topAccent.BackgroundColor3 = Color3.fromRGB(168, 85, 247)
+topAccent.BorderSizePixel = 0
+
+local topAccentCorner = Instance.new("UICorner")
+topAccentCorner.CornerRadius = UDim.new(0, 2)
+topAccentCorner.Parent = topAccent
+
+local topAccentGradient = Instance.new("UIGradient")
+topAccentGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(30, 10, 80)),
+	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(168, 85, 247)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 10, 80)),
+})
+topAccentGradient.Parent = topAccent
+
+local topBar = Instance.new("Frame")
+topBar.Parent = window
+topBar.Size = UDim2.new(1, 0, 0, 34)
+topBar.Position = UDim2.new(0, 0, 0, 0)
+topBar.BackgroundColor3 = Color3.fromRGB(8, 10, 18)
+topBar.BorderSizePixel = 0
+topBar.Active = true
+
+local topBarCorner = Instance.new("UICorner")
+topBarCorner.CornerRadius = UDim.new(0, 6)
+topBarCorner.Parent = topBar
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Parent = topBar
+titleLabel.Size = UDim2.new(1, -110, 1, 0)
+titleLabel.Position = UDim2.new(0, 12, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "DARK PREMIUM  |  Steal a Brainrot"
+titleLabel.TextColor3 = Color3.fromRGB(168, 85, 247)
+titleLabel.TextSize = 12
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+local versionLabel = Instance.new("TextLabel")
+versionLabel.Parent = topBar
+versionLabel.Size = UDim2.new(0, 40, 1, 0)
+versionLabel.Position = UDim2.new(1, -108, 0, 0)
+versionLabel.BackgroundTransparency = 1
+versionLabel.Text = "v1.1"
+versionLabel.TextColor3 = Color3.fromRGB(70, 80, 110)
+versionLabel.TextSize = 10
+versionLabel.Font = Enum.Font.Code
+versionLabel.TextXAlignment = Enum.TextXAlignment.Right
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Parent = topBar
+closeBtn.Size = UDim2.new(0, 24, 0, 22)
+closeBtn.Position = UDim2.new(1, -30, 0.5, -11)
+closeBtn.BackgroundColor3 = Color3.fromRGB(160, 30, 30)
+closeBtn.BorderSizePixel = 0
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeBtn.TextSize = 11
+closeBtn.Font = Enum.Font.GothamBold
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 4)
+closeCorner.Parent = closeBtn
+
+closeBtn.MouseButton1Click:Connect(function()
+	screenGui:Destroy()
+end)
+
+local divider = Instance.new("Frame")
+divider.Parent = window
+divider.Size = UDim2.new(0, 1, 1, -44)
+divider.Position = UDim2.new(0.5, 0, 0, 38)
+divider.BackgroundColor3 = Color3.fromRGB(28, 35, 55)
+divider.BorderSizePixel = 0
+
+local leftPanel = Instance.new("Frame")
+leftPanel.Parent = window
+leftPanel.Size = UDim2.new(0.5, -8, 1, -42)
+leftPanel.Position = UDim2.new(0, 8, 0, 38)
+leftPanel.BackgroundTransparency = 1
+
+local modLabel = Instance.new("TextLabel")
+modLabel.Parent = leftPanel
+modLabel.Size = UDim2.new(1, 0, 0, 14)
+modLabel.Position = UDim2.new(0, 4, 0, 4)
+modLabel.BackgroundTransparency = 1
+modLabel.Text = "Options"
+modLabel.TextColor3 = Color3.fromRGB(100, 60, 200)
+modLabel.TextSize = 9
+modLabel.Font = Enum.Font.GothamBold
+modLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+local modSep = Instance.new("Frame")
+modSep.Parent = leftPanel
+modSep.Size = UDim2.new(1, 0, 0, 1)
+modSep.Position = UDim2.new(0, 0, 0, 20)
+modSep.BackgroundColor3 = Color3.fromRGB(28, 35, 55)
+modSep.BorderSizePixel = 0
+
+local rightPanel = Instance.new("Frame")
+rightPanel.Parent = window
+rightPanel.Size = UDim2.new(0.5, -12, 1, -42)
+rightPanel.Position = UDim2.new(0.5, 8, 0, 38)
+rightPanel.BackgroundTransparency = 1
+
+local statusTitle = Instance.new("TextLabel")
+statusTitle.Parent = rightPanel
+statusTitle.Size = UDim2.new(1, 0, 0, 14)
+statusTitle.Position = UDim2.new(0, 0, 0, 4)
+statusTitle.BackgroundTransparency = 1
+statusTitle.Text = "STATUS"
+statusTitle.TextColor3 = Color3.fromRGB(100, 60, 200)
+statusTitle.TextSize = 9
+statusTitle.Font = Enum.Font.GothamBold
+statusTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+local statusSep = Instance.new("Frame")
+statusSep.Parent = rightPanel
+statusSep.Size = UDim2.new(1, 0, 0, 1)
+statusSep.Position = UDim2.new(0, 0, 0, 20)
+statusSep.BackgroundColor3 = Color3.fromRGB(28, 35, 55)
+statusSep.BorderSizePixel = 0
+
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Parent = rightPanel
+statusLabel.Size = UDim2.new(1, 0, 0, 60)
+statusLabel.Position = UDim2.new(0, 0, 0, 28)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "Panel Ready"
+statusLabel.TextColor3 = Color3.fromRGB(170, 185, 225)
+statusLabel.TextSize = 11
+statusLabel.Font = Enum.Font.Code
+statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+statusLabel.TextYAlignment = Enum.TextYAlignment.Top
+statusLabel.TextWrapped = true
+
+local infoBox = Instance.new("Frame")
+infoBox.Parent = rightPanel
+infoBox.Size = UDim2.new(1, 0, 0, 78)
+infoBox.Position = UDim2.new(0, 0, 0, 92)
+infoBox.BackgroundColor3 = Color3.fromRGB(14, 17, 30)
+infoBox.BorderSizePixel = 0
+
+local infoBoxCorner = Instance.new("UICorner")
+infoBoxCorner.CornerRadius = UDim.new(0, 5)
+infoBoxCorner.Parent = infoBox
+
+local infoStroke = Instance.new("UIStroke")
+infoStroke.Color = Color3.fromRGB(40, 48, 74)
+infoStroke.Thickness = 1
+infoStroke.Transparency = 0.3
+infoStroke.Parent = infoBox
+
+local infoText = Instance.new("TextLabel")
+infoText.Parent = infoBox
+infoText.Size = UDim2.new(1, -12, 1, -12)
+infoText.Position = UDim2.new(0, 6, 0, 6)
+infoText.BackgroundTransparency = 1
+infoText.Text = "Dark Premium is Running User: " .. username
+infoText.TextColor3 = Color3.fromRGB(110, 122, 160)
+infoText.TextSize = 10
+infoText.Font = Enum.Font.Code
+infoText.TextXAlignment = Enum.TextXAlignment.Left
+infoText.TextYAlignment = Enum.TextYAlignment.Top
+infoText.TextWrapped = true
+
+local userTag = Instance.new("TextLabel")
+userTag.Parent = rightPanel
+userTag.Size = UDim2.new(1, 0, 0, 14)
+userTag.Position = UDim2.new(0, 0, 1, -16)
+userTag.BackgroundTransparency = 1
+userTag.Text = "[ " .. username .. " ]"
+userTag.TextColor3 = Color3.fromRGB(35, 42, 65)
+userTag.TextSize = 9
+userTag.Font = Enum.Font.Code
+userTag.TextXAlignment = Enum.TextXAlignment.Center
+
+local toastFrame = Instance.new("Frame")
+toastFrame.Parent = window
+toastFrame.Size = UDim2.new(0, 300, 0, 48)
+toastFrame.Position = UDim2.new(0.5, -150, 1, -58)
+toastFrame.BackgroundColor3 = Color3.fromRGB(12, 40, 20)
+toastFrame.BorderSizePixel = 0
+toastFrame.Visible = false
+toastFrame.ZIndex = 20
+
+local toastCorner = Instance.new("UICorner")
+toastCorner.CornerRadius = UDim.new(0, 6)
+toastCorner.Parent = toastFrame
+
+local toastStroke = Instance.new("UIStroke")
+toastStroke.Color = Color3.fromRGB(50, 180, 110)
+toastStroke.Thickness = 1
+toastStroke.Parent = toastFrame
+
+local toastTitle = Instance.new("TextLabel")
+toastTitle.Parent = toastFrame
+toastTitle.Size = UDim2.new(1, -16, 0, 16)
+toastTitle.Position = UDim2.new(0, 8, 0, 6)
+toastTitle.BackgroundTransparency = 1
+toastTitle.Text = "SUCCESS"
+toastTitle.TextColor3 = Color3.fromRGB(110, 255, 160)
+toastTitle.TextSize = 10
+toastTitle.Font = Enum.Font.GothamBold
+toastTitle.TextXAlignment = Enum.TextXAlignment.Left
+toastTitle.ZIndex = 21
+
+local toastDesc = Instance.new("TextLabel")
+toastDesc.Parent = toastFrame
+toastDesc.Size = UDim2.new(1, -16, 0, 18)
+toastDesc.Position = UDim2.new(0, 8, 0, 22)
+toastDesc.BackgroundTransparency = 1
+toastDesc.Text = "Success"
+toastDesc.TextColor3 = Color3.fromRGB(200, 255, 220)
+toastDesc.TextSize = 10
+toastDesc.Font = Enum.Font.Code
+toastDesc.TextXAlignment = Enum.TextXAlignment.Left
+toastDesc.ZIndex = 21
+
+local toastBusy = false
+local function showSuccess(message)
+	if toastBusy then
+		toastBusy = false
+	end
+
+	toastFrame.Visible = true
+	toastFrame.BackgroundTransparency = 1
+	toastTitle.TextTransparency = 1
+	toastDesc.TextTransparency = 1
+	toastDesc.Text = message
+	toastFrame.Position = UDim2.new(0.5, -150, 1, -48)
+
+	tween(toastFrame, TweenInfo.new(0.18), {
+		BackgroundTransparency = 0
+	})
+	tween(toastTitle, TweenInfo.new(0.18), {
+		TextTransparency = 0
+	})
+	tween(toastDesc, TweenInfo.new(0.18), {
+		TextTransparency = 0
+	})
+	tween(toastFrame, TweenInfo.new(0.2), {
+		Position = UDim2.new(0.5, -150, 1, -58)
+	})
+
+	statusLabel.Text = message
+end
+
+local hideToken = 0
+local function showTimedSuccess(message)
+	hideToken += 1
+	local myToken = hideToken
+	showSuccess(message)
+
+	task.spawn(function()
+		task.wait(1.8)
+		if myToken ~= hideToken then return end
+
+		tween(toastFrame, TweenInfo.new(0.2), {
+			BackgroundTransparency = 1,
+			Position = UDim2.new(0.5, -150, 1, -48)
+		})
+		tween(toastTitle, TweenInfo.new(0.2), {
+			TextTransparency = 1
+		})
+		tween(toastDesc, TweenInfo.new(0.2), {
+			TextTransparency = 1
+		})
+
+		task.wait(0.22)
+		if myToken == hideToken and toastFrame.Parent then
+			toastFrame.Visible = false
+		end
+	end)
+end
+
+local function makeModule(label, desc, yPos, successText)
+	local bg = Instance.new("Frame")
+	bg.Parent = leftPanel
+	bg.Size = UDim2.new(1, -4, 0, 38)
+	bg.Position = UDim2.new(0, 2, 0, yPos)
+	bg.BackgroundColor3 = Color3.fromRGB(14, 17, 30)
+	bg.BorderSizePixel = 0
+
+	local bgCorner = Instance.new("UICorner")
+	bgCorner.CornerRadius = UDim.new(0, 4)
+	bgCorner.Parent = bg
+
+	local bgStroke = Instance.new("UIStroke")
+	bgStroke.Color = Color3.fromRGB(38, 44, 68)
+	bgStroke.Thickness = 1
+	bgStroke.Transparency = 0.35
+	bgStroke.Parent = bg
+
+	local side = Instance.new("Frame")
+	side.Parent = bg
+	side.Size = UDim2.new(0, 2, 1, -8)
+	side.Position = UDim2.new(0, 0, 0, 4)
+	side.BackgroundColor3 = Color3.fromRGB(80, 40, 160)
+	side.BorderSizePixel = 0
+
+	local sideCorner = Instance.new("UICorner")
+	sideCorner.CornerRadius = UDim.new(0, 2)
+	sideCorner.Parent = side
+
+	local title = Instance.new("TextLabel")
+	title.Parent = bg
+	title.Size = UDim2.new(1, -90, 0, 18)
+	title.Position = UDim2.new(0, 10, 0, 4)
+	title.BackgroundTransparency = 1
+	title.Text = label
+	title.TextColor3 = Color3.fromRGB(200, 210, 240)
+	title.TextSize = 11
+	title.Font = Enum.Font.GothamBold
+	title.TextXAlignment = Enum.TextXAlignment.Left
+
+	local descLabel = Instance.new("TextLabel")
+	descLabel.Parent = bg
+	descLabel.Size = UDim2.new(1, -90, 0, 13)
+	descLabel.Position = UDim2.new(0, 10, 0, 22)
+	descLabel.BackgroundTransparency = 1
+	descLabel.Text = desc
+	descLabel.TextColor3 = Color3.fromRGB(60, 72, 105)
+	descLabel.TextSize = 9
+	descLabel.Font = Enum.Font.Code
+	descLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+	local toggleBg = Instance.new("Frame")
+	toggleBg.Parent = bg
+	toggleBg.Size = UDim2.new(0, 32, 0, 17)
+	toggleBg.Position = UDim2.new(1, -40, 0.5, -8)
+	toggleBg.BackgroundColor3 = Color3.fromRGB(22, 28, 48)
+	toggleBg.BorderSizePixel = 0
+
+	local toggleCorner = Instance.new("UICorner")
+	toggleCorner.CornerRadius = UDim.new(0, 8)
+	toggleCorner.Parent = toggleBg
+
+	local knob = Instance.new("Frame")
+	knob.Parent = toggleBg
+	knob.Size = UDim2.new(0, 11, 0, 11)
+	knob.Position = UDim2.new(0, 3, 0.5, -5)
+	knob.BackgroundColor3 = Color3.fromRGB(60, 72, 105)
+	knob.BorderSizePixel = 0
+
+	local knobCorner = Instance.new("UICorner")
+	knobCorner.CornerRadius = UDim.new(0, 6)
+	knobCorner.Parent = knob
+
+	local btn = Instance.new("TextButton")
+	btn.Parent = bg
+	btn.Size = UDim2.new(1, 0, 1, 0)
+	btn.BackgroundTransparency = 1
+	btn.Text = ""
+
+	local enabled = false
+
+	btn.MouseEnter:Connect(function()
+		tween(bg, TweenInfo.new(0.12), {BackgroundColor3 = Color3.fromRGB(18, 22, 36)})
+	end)
+
+	btn.MouseLeave:Connect(function()
+		tween(bg, TweenInfo.new(0.12), {BackgroundColor3 = Color3.fromRGB(14, 17, 30)})
+	end)
+
+	btn.MouseButton1Click:Connect(function()
+		enabled = not enabled
+
+		if enabled then
+			tween(toggleBg, TweenInfo.new(0.14), {BackgroundColor3 = Color3.fromRGB(124, 58, 237)})
+			tween(knob, TweenInfo.new(0.14), {
+				Position = UDim2.new(1, -14, 0.5, -5),
+				BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+			})
+		else
+			tween(toggleBg, TweenInfo.new(0.14), {BackgroundColor3 = Color3.fromRGB(22, 28, 48)})
+			tween(knob, TweenInfo.new(0.14), {
+				Position = UDim2.new(0, 3, 0.5, -5),
+				BackgroundColor3 = Color3.fromRGB(60, 72, 105)
+			})
+		end
+
+		showTimedSuccess(successText)
+	end)
+end
+
+makeModule("Freeze Trade", "Authentication Succeed", 24, "Freeze trade successfully running")
+makeModule("Auto Accept", "Authentication Succeed", 66, "Auto accept successfully running")
+makeModule("Duel Option", "DAuthentication Succeed", 108, "Duel option successfully run")
+
+local dragging = false
+local dragStart
+local startPos
+
+topBar.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = window.Position
+	end
+end)
+
+topBar.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = false
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		local delta = input.Position - dragStart
+		window.Position = UDim2.new(
+			startPos.X.Scale,
+			startPos.X.Offset + delta.X,
+			startPos.Y.Scale,
+			startPos.Y.Offset + delta.Y
+		)
+	end
+end)
